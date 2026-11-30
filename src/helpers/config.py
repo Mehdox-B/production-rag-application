@@ -10,6 +10,7 @@ class Settings(BaseSettings):
     MAINTAINER: str
     FILE_ALLOWED_EXTENSIONS_TYPES: List[str]
     FILE_MAX_SIZE_MB: int
+    FILE_DEFAULT_CHUNK_SIZE: int
 
     #--------------Alternative of Nested Class------------------#
     model_config =  SettingsConfigDict(
