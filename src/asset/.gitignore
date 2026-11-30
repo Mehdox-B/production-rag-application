@@ -1,0 +1,3 @@
+# Ignore uploaded files and project folders, but keep the storage directory.
+/files/*
+!/files/.gitkeep
