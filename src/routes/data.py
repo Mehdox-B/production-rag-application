@@ -36,8 +36,8 @@ async def file_upload(project_id:str,file:UploadFile,settings:Settings = Depends
     # Set the project and file storage path using the ProjectController
     # project_storage_path = ProjectController().get_project_path(project_id=project_id)
     # file_storage_path = os.path.join(project_storage_path,file.filename)
-    file_storage_path = await data_controller.generate_filename(
-        filename=file.filename , 
+    file_storage_path , file_id = await data_controller.generate_unique_filepath(
+        filename=file.filename,
         project_id=project_id)
 
     try:
@@ -62,6 +62,7 @@ async def file_upload(project_id:str,file:UploadFile,settings:Settings = Depends
     # Return file upload status and file storage status
     return JSONResponse(
         content={
+            "file_id": file_id,
             "signal" : ResponseSignal.FILE_UPLOAD_SUCCESS.value
         }
     )

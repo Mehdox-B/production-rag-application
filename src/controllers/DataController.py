@@ -27,7 +27,7 @@ class DataController(BaseController):
                 "file_validation_status": ResponseSignal.FILE_VALIDATED.value,
                 "file_upload_status": ResponseSignal.FILE_UPLOAD_SUCCESS.value
                 }
-    async def generate_filename(self,filename:str,project_id:str)->str:
+    async def generate_unique_filepath(self,filename:str,project_id:str)->str:
         random_key = self.generate_random_string()
         project_path = ProjectController().get_project_path(project_id=project_id)
 
@@ -41,7 +41,7 @@ class DataController(BaseController):
                                         , random_key + "_" 
                                         + cleaned_filename)
         
-        return new_filepath
+        return new_filepath , random_key +"_"+ cleaned_filename
     
     async def get_clean_filename(self,origin_filename:str)->str:
         # remove any special characters (@,#,*, etc ...) , execpt underscore and .
