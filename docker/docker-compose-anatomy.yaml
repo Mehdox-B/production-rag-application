@@ -1,0 +1,20 @@
+name: my-application
+
+services:
+  service-1:
+    # Configuration du premier service
+
+  service-2:
+    # Configuration du deuxième service
+
+networks:
+  # Définition des réseaux
+
+volumes:
+  # Définition des volumes
+
+configs:
+  # Fichiers de configuration
+
+secrets:
+  # Données sensibles

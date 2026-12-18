@@ -1,0 +1,31 @@
+services:
+
+  backend:
+
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+
+    image: mini-rag-backend:1.0
+
+    container_name: rag-backend
+
+    ports:
+      - "8000:8000"
+
+    environment:
+      APP_ENV: development
+
+    env_file:
+      - .env
+
+    volumes:
+      - ./backend:/app
+
+    networks:
+      - rag-network
+
+    depends_on:
+      - mongodb
+
+    restart: unless-stopped

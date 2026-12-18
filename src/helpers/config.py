@@ -11,6 +11,9 @@ class Settings(BaseSettings):
     FILE_ALLOWED_EXTENSIONS_TYPES: List[str]
     FILE_MAX_SIZE_MB: int
     FILE_DEFAULT_CHUNK_SIZE: int
+    
+    MONGODB_URL:str
+    MONGODB_DATABASE:str
 
     #--------------Alternative of Nested Class------------------#
     model_config =  SettingsConfigDict(
