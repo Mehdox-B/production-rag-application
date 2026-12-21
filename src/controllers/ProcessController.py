@@ -16,6 +16,7 @@ class ProcessController(BaseController):
 
     async def get_file_extension(self,file_id:str)->str:
         return os.path.splitext(file_id)[-1]
+
     
     async def get_file_loader(self,file_id:str):
         
